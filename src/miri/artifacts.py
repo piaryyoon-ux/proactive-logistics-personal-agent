@@ -109,7 +109,7 @@ def schedule_proposal(event: Event, evidence: Evidence, profile: Profile, *, cho
     who = str(event.payload.get("changed_by", "담당자")).split("(")[0]
     day_label = day[5:].replace("-", "/")
     body = [f"{who}님, {day_label} 창고 실사 시간 관련 연락드립니다.", ""]
-    body.append(f"09:30으로 옮겨 주신 시간은 제 기존 일정과 겹칩니다.")
+    body.append("09:30으로 옮겨 주신 시간은 제 기존 일정과 겹칩니다.")
     if conflict_titles:
         body.append(f"- 겹치는 일정: {', '.join(conflict_titles)}")
     if chosen:

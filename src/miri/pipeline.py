@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Callable, TypedDict
 
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.graph import END, START, StateGraph
+from langgraph.graph import START, StateGraph
 from langgraph.types import Command, interrupt
 
 from . import artifacts, effects, evidence, guard
@@ -372,7 +372,7 @@ class Engine:
             guard_notes=decision.get("guard_notes", []),
             agent_recommendation=decision.get("agent_recommendation"),
             model=getattr(self.model, "model_name", None) or getattr(self.model, "_llm_type", "offline-policy"),
-            trace_path=f"trace.jsonl",
+            trace_path="trace.jsonl",
         )
         (run_dir / "record.json").write_text(
             json.dumps(record.model_dump(mode="json"), ensure_ascii=False, indent=2), encoding="utf-8"

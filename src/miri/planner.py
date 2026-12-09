@@ -20,7 +20,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
-from . import artifacts, evidence, guard
+from . import artifacts, evidence
 from .profile import Profile
 from .schema import Action, Decision, Event, Evidence
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -53,8 +52,6 @@ def make_engine(world_root: Path | None = None, profile_path: Path | None = None
     world.load_history(runs_root / "index.jsonl")
 
     if model:
-        from .pipeline import Engine as _Engine  # noqa: F401  (keeps import cheap)
-
         return Engine(world=world, profile=profile, model=model, runs_root=runs_root,
                       index=index, approver=approver)
     return build_offline_engine(world, profile, runs_root, index, approver=approver)
