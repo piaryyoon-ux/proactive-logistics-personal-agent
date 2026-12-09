@@ -1,0 +1,56 @@
+# 제출 체크리스트 — 2026 LangChain Personal Agent Hackathon
+
+작품: **미리 (Miri)** · 팀: 팀 미리 (1인)
+마감: **2026-12-21(월) 20:00 KST** · 결과 발표 2026-12-24
+
+## 1. 참가 신청 (두 곳 모두 필수)
+
+| # | 할 일 | 링크 | 상태 |
+|---|---|---|---|
+| 1 | AIFactory 대회 페이지에서 **[참가 신청하기]** | https://aifactory.space/ko/competitions/9326 | ☐ 사용자 |
+| 2 | Luma 행사 페이지에서 **등록** | https://luma.com/qh5j0yhv | ☐ 사용자 |
+
+> Luma 등록까지 마쳐야 참가 신청이 완료됩니다. 팀 병합·팀명 변경은 2026-12-14 20:00까지 가능합니다.
+
+## 2. 제출물 요건
+
+| 요건 | 상세 | 이 저장소의 위치 | 상태 |
+|---|---|---|---|
+| 10쪽 설명서 | 작품명·팀명·해결하는 문제와 사용 전후 | [`docs/PROPOSAL_10P.md`](docs/PROPOSAL_10P.md) (10장 구성) | ☑ 초안 완료 · PDF 변환 필요 |
+| 3분 이내 영상 | 문제 → 정상 작동 → 중복·정정·거절 장면 → 결과 | [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (2:55 대본) | ☐ 촬영 필요 |
+| 소스 저장소(고정 커밋) 또는 ZIP | README·예제 데이터·실행 방법 포함 | 이 저장소, `README.md` | ☑ 로컬 커밋 완료 · 원격 공개 필요 |
+| 핵심 실행 기록 5건 이상 | 행동한 사례, 침묵·보류·승인 거절 사례 포함 | [`examples/runs/`](examples/runs/) 6건 + [`SUMMARY.md`](examples/runs/SUMMARY.md) | ☑ 완료 |
+| Deep Agents 수행 단계 / 기존 자산과 새 구현 범위 / 알려진 한계 | 설명서 6장·10장, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | ☑ 완료 |
+
+## 3. 영상 촬영 순서 (요약)
+
+1. 0:00–0:35 문제 제시 — 아침 40분이 "확인"으로 사라진다
+2. 0:35–1:35 `python -m miri demo` 라이브 + `artifacts/email_draft.md` + 승인 → `MSG-001`
+3. 1:35–2:25 하지 않은 일 — E2 중복, E3 이미 해결(SILENCE), E4 한도 초과(HOLD)
+4. 2:25–2:55 거절 장면 — E5 승인 거절("15:30으로 다시") → 수정안 자동 생성
+5. 2:55–3:00 개인화 한 줄 + 재현성 한 줄
+
+자세한 자막·내레이션: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
+
+## 4. 남은 일
+
+- [ ] GitHub 공개 저장소 생성 후 push (저장소 생성 권한 필요 — 아래 참고)
+- [ ] 설명서 PDF 변환 후 제출 폼에 첨부 (10쪽 분량 확인)
+- [ ] 3분 영상 촬영·업로드(YouTube 링크 또는 파일)
+- [ ] 제출 폼에서 고정 커밋 해시 기재
+
+## 5. 재현 확인 (심사용)
+
+```bash
+pip install -e ".[dev]"
+export PYTHONPATH=src
+python -m miri demo --copy-to /tmp/miri-runs   # 6건, 약 10초, API 키 불필요
+python -m pytest                                # 20 passed
+```
+
+LLM으로 같은 그래프 실행:
+
+```bash
+export OPENAI_API_KEY=...
+python -m miri demo --model openai:gpt-4.1-mini
+```
