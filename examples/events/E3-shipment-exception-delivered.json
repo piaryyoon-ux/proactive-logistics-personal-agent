@@ -1,0 +1,13 @@
+{
+  "event_id": "E3-2620",
+  "type": "shipment_exception",
+  "occurred_at": "2026-12-10T06:20:00+09:00",
+  "source": "tracker:TRK-8802",
+  "dedupe_key": "shipment:TRK-8802",
+  "payload": {
+    "tracking_no": "TRK-8802",
+    "account_id": "ACC-LIVING",
+    "exception_type": "hub_delay",
+    "raised_by": "자동 감지: 약속일(12-08) 초과"
+  }
+}

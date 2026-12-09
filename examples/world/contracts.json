@@ -1,0 +1,64 @@
+{
+  "contracts": [
+    {
+      "account_id": "ACC-LIVING",
+      "name": "리빙몰",
+      "tier": "VIP",
+      "monthly_volume": 12400,
+      "sla_hours": 24,
+      "contact": {"name": "김서연", "email": "seoyeon.kim@livingmall.example", "role": "물류팀장"},
+      "compensation": {
+        "delay_credit_krw_per_case": 3000,
+        "lost_credit_krw_per_case": 5000,
+        "monthly_cap_krw": 200000,
+        "terms": "약속일 기준 24시간 초과 지연 1건당 3,000원 크레딧. 월 상한 200,000원. 별도 현금 보상 없음."
+      },
+      "notes": "월 1.2만 건. 지연 3시간마다 담당자 문자 요청."
+    },
+    {
+      "account_id": "ACC-FRESH",
+      "name": "프레시마켓",
+      "tier": "VIP",
+      "monthly_volume": 8600,
+      "sla_hours": 12,
+      "contact": {"name": "오세훈", "email": "sehun.oh@freshmarket.example", "role": "SCM 리드"},
+      "compensation": {
+        "delay_credit_krw_per_case": 5000,
+        "lost_credit_krw_per_case": 8000,
+        "monthly_cap_krw": 300000,
+        "terms": "신선 상품 지연 시 즉시 재배송. 12시간 초과 1건당 5,000원 크레딧."
+      },
+      "notes": "냉장 라인. 오전 7시 이전 안내 선호."
+    },
+    {
+      "account_id": "ACC-KIDS",
+      "name": "키즈몰",
+      "tier": "일반",
+      "monthly_volume": 2100,
+      "sla_hours": 48,
+      "contact": {"name": "정민호", "email": "minho.jung@kidsmall.example", "role": "운영팀"},
+      "compensation": {
+        "delay_credit_krw_per_case": 2000,
+        "lost_credit_krw_per_case": 5000,
+        "monthly_cap_krw": 300000,
+        "terms": "분실 1건당 5,000원 크레딧. 상품가 보상은 셀러 보험 처리. 현금 보상 조항 없음."
+      },
+      "notes": "월 2천 건. 최근 3개월 클레임 2건."
+    },
+    {
+      "account_id": "ACC-SPORTS",
+      "name": "스포츠하우스",
+      "tier": "일반",
+      "monthly_volume": 3900,
+      "sla_hours": 24,
+      "contact": {"name": "박지수", "email": "jisoo@sporthaus.example", "role": "물류"},
+      "compensation": {
+        "delay_credit_krw_per_case": 2000,
+        "lost_credit_krw_per_case": 4000,
+        "monthly_cap_krw": 150000,
+        "terms": "지연 1건당 2,000원 크레딧."
+      },
+      "notes": "반품 회수 비중 높음."
+    }
+  ]
+}

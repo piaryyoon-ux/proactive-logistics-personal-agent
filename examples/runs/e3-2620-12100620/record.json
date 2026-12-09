@@ -1,0 +1,89 @@
+{
+  "run_id": "e3-2620-12100620",
+  "event": {
+    "event_id": "E3-2620",
+    "type": "shipment_exception",
+    "occurred_at": "2026-12-10T06:20:00+09:00",
+    "source": "tracker:TRK-8802",
+    "dedupe_key": "shipment:TRK-8802",
+    "payload": {
+      "tracking_no": "TRK-8802",
+      "account_id": "ACC-LIVING",
+      "exception_type": "hub_delay",
+      "raised_by": "자동 감지: 약속일(12-08) 초과"
+    }
+  },
+  "decided_at": "2026-12-10T06:41:14.444103+09:00",
+  "action": "silence",
+  "reason_codes": [
+    "ALREADY_RESOLVED"
+  ],
+  "severity": "low",
+  "evidence": [
+    {
+      "kind": "shipment",
+      "id": "TRK-8802",
+      "summary": "delivered / 배송 완료 (본인 수령) / ETA 2026-12-09"
+    },
+    {
+      "kind": "contract",
+      "id": "ACC-LIVING",
+      "summary": "리빙몰 / VIP / SLA 24h / 지연 크레딧 3,000원"
+    }
+  ],
+  "facts": [
+    "운송장 TRK-8802(O-77121): delivered, 최종 스캔 12-09T11:03 산본1권역 '배송 완료 (본인 수령)', 약속 2026-12-08",
+    "1건 중 0건 미완료",
+    "계약: SLA 24시간, 지연 보상 3,000원/건, 월 상한 200,000원 — 약속일 기준 24시간 초과 지연 1건당 3,000원 크레딧. 월 상한 200,000원. 별도 현금 보상 없음."
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_shipment",
+      "args": {
+        "tracking_no": "TRK-8802"
+      },
+      "result_digest": "{\"tracking_no\": \"TRK-8802\", \"account_id\": \"ACC-LIVING\", \"order_id\": \"O-77121\", \"promised_date\": \"2026-12-08\", \"status\": \"delivered\", \"exception_type\": null, \"eta\": \"2026-12-09\", \"customer_queries\": 0, \"last_scan\": {\"at\": \"2026-12-09T11:03:…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_contract",
+      "args": {
+        "account_id": "ACC-LIVING"
+      },
+      "result_digest": "{\"account_id\": \"ACC-LIVING\", \"name\": \"리빙몰\", \"tier\": \"VIP\", \"monthly_volume\": 12400, \"sla_hours\": 24, \"contact\": {\"name\": \"김서연\", \"email\": \"seoyeon.kim@livingmall.example\", \"role\": \"물류팀장\"}, \"compensation\": {\"delay_credit_krw_per_case\": 3000,…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_previous_actions",
+      "args": {
+        "account_id": "ACC-LIVING"
+      },
+      "result_digest": "[]",
+      "actor": "evidence-scout",
+      "ok": true
+    }
+  ],
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "decision": "not_required",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "result": {
+    "executed": false,
+    "effect": null,
+    "channel": null,
+    "message_id": null,
+    "detail": null
+  },
+  "guard_notes": [
+    "대상 운송장이 모두 배송 완료 — 새 정보 없음"
+  ],
+  "agent_recommendation": "silence",
+  "model": "miri-offline-policy",
+  "trace_path": "trace.jsonl"
+}

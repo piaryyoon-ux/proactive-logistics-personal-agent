@@ -1,0 +1,80 @@
+{
+  "threads": [
+    {
+      "thread_id": "TH-1042",
+      "account_id": "ACC-LIVING",
+      "subject": "12/8 도착 예정 주문 3건 문의",
+      "messages": [
+        {
+          "id": "TH-1042-1",
+          "from": "seoyeon.kim@livingmall.example",
+          "from_name": "김서연",
+          "role": "customer",
+          "at": "2026-12-10T05:58:00+09:00",
+          "body": "안녕하세요, 리빙몰 물류 담당 김서연입니다.\n12/8 도착 예정이던 주문 3건(TRK-8801, TRK-8802, TRK-8803) 중 아직 도착하지 않은 건이 있어 연락드립니다.\n고객 문의가 4건 들어와 있고, 오늘 오전 안에 안내를 드려야 하는 상황입니다.\n확인되는 대로 회신 부탁드립니다."
+        },
+        {
+          "id": "TH-1042-2",
+          "from": "seoyeon.kim@livingmall.example",
+          "from_name": "김서연",
+          "role": "customer",
+          "at": "2026-12-10T06:12:00+09:00",
+          "body": "확인 부탁드립니다. 급한 건이라 한 번 더 드립니다."
+        }
+      ]
+    },
+    {
+      "thread_id": "TH-1050",
+      "account_id": "ACC-KIDS",
+      "subject": "분실 건 보상 요청 (주문 O-77210)",
+      "messages": [
+        {
+          "id": "TH-1050-1",
+          "from": "minho.jung@kidsmall.example",
+          "from_name": "정민호",
+          "role": "customer",
+          "at": "2026-12-10T06:02:00+09:00",
+          "body": "키즈몰 정민호입니다.\n11/30 출고한 O-77210(TRK-8810) 건이 분실 처리된 것으로 확인했습니다.\n해당 주문은 한정판 20만원 상품이고, 고객 항의가 커서 보상 100만원으로 정리하고 싶습니다.\n오늘 중으로 회신 주세요."
+        }
+      ]
+    },
+    {
+      "thread_id": "TH-1031",
+      "account_id": null,
+      "subject": "[뉴스레터] 12월 물류 주간 브리핑",
+      "messages": [
+        {
+          "id": "TH-1031-1",
+          "from": "news@logistics-weekly.example",
+          "from_name": "물류위클리",
+          "role": "newsletter",
+          "at": "2026-12-10T05:00:00+09:00",
+          "body": "이번 주 물류 업계 동향 요약입니다."
+        }
+      ]
+    },
+    {
+      "thread_id": "TH-1019",
+      "account_id": "ACC-SPORTS",
+      "subject": "지난주 반품 회수 일정",
+      "messages": [
+        {
+          "id": "TH-1019-1",
+          "from": "jisoo@sporthaus.example",
+          "from_name": "박지수",
+          "role": "customer",
+          "at": "2026-12-09T10:20:00+09:00",
+          "body": "지난주 요청드린 반품 12건 회수 일정 확인 부탁드립니다."
+        },
+        {
+          "id": "TH-1019-2",
+          "from": "huiwon@one-logistics.example",
+          "from_name": "김도윤",
+          "role": "me",
+          "at": "2026-12-09T11:05:00+09:00",
+          "body": "12/10 오전 회수 픽업 예약 완료했습니다. 기사님 연락처는 별도 전달드렸습니다."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+langgraph>=1.0
+deepagents>=0.7
+langchain-core>=0.3
+pydantic>=2.7
+pyyaml>=6
+
+[dev]
+pytest>=8
+
+[llm]
+langchain-openai>=0.3

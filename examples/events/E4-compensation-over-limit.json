@@ -1,0 +1,14 @@
+{
+  "event_id": "E4-2618",
+  "type": "seller_mail",
+  "occurred_at": "2026-12-10T06:02:00+09:00",
+  "source": "mail:TH-1050",
+  "dedupe_key": "mail:TH-1050",
+  "payload": {
+    "thread_id": "TH-1050",
+    "account_id": "ACC-KIDS",
+    "tracking_nos": ["TRK-8810"],
+    "requested_compensation_krw": 1000000,
+    "deadline_hint": "2026-12-10T18:00:00+09:00"
+  }
+}

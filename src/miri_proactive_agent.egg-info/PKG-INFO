@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: miri-proactive-agent
+Version: 0.1.0
+Summary: 미리(Miri) — 묻기 전에 알아차리고 다음 단계까지 준비하는 물류 영업 퍼스널 에이전트 (LangChain Deep Agents)
+Requires-Python: >=3.11
+Requires-Dist: langgraph>=1.0
+Requires-Dist: deepagents>=0.7
+Requires-Dist: langchain-core>=0.3
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pyyaml>=6
+Provides-Extra: llm
+Requires-Dist: langchain-openai>=0.3; extra == "llm"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

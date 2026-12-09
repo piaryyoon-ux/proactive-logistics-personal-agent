@@ -1,0 +1,26 @@
+{
+  "subscriptions": [
+    {
+      "sub_id": "SUB-01",
+      "name": "WMS Cloud (물류 SaaS)",
+      "amount_krw": 240000,
+      "cycle": "yearly",
+      "next_charge_at": "2026-12-12T00:00:00+09:00",
+      "cancel_by": "2026-12-11",
+      "paid_with": "법인카드",
+      "usage": "최근 3개월 로그인 2회, 월 평균 40분",
+      "notes": "작년 도입. 팀 내 실사용자는 본인 1명."
+    },
+    {
+      "sub_id": "SUB-02",
+      "name": "배송추적 API 크레딧",
+      "amount_krw": 12000,
+      "cycle": "monthly",
+      "next_charge_at": "2026-12-15T00:00:00+09:00",
+      "cancel_by": "2026-12-14",
+      "paid_with": "법인카드",
+      "usage": "월 호출 8만 건, 한도 근접",
+      "notes": "계약상 해지하려면 10일 전 통보."
+    }
+  ]
+}

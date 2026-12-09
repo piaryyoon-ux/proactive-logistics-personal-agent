@@ -1,0 +1,48 @@
+{
+  "run_id": "e2-2612-12100613",
+  "event": {
+    "event_id": "E2-2612",
+    "type": "seller_mail",
+    "occurred_at": "2026-12-10T06:13:00+09:00",
+    "source": "mail:TH-1042",
+    "dedupe_key": "mail:TH-1042",
+    "payload": {
+      "thread_id": "TH-1042",
+      "account_id": "ACC-LIVING",
+      "tracking_nos": [
+        "TRK-8801"
+      ],
+      "deadline_hint": "2026-12-10T09:00:00+09:00"
+    }
+  },
+  "decided_at": "2026-12-10T06:41:14.195744+09:00",
+  "action": "silence",
+  "reason_codes": [
+    "DUPLICATE_EVENT"
+  ],
+  "severity": "low",
+  "evidence": [],
+  "facts": [],
+  "tool_calls": [],
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "decision": "not_required",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "result": {
+    "executed": false,
+    "effect": null,
+    "channel": null,
+    "message_id": null,
+    "detail": null
+  },
+  "guard_notes": [
+    "같은 키(mail:TH-1042)를 이미 처리: e1-2610-12100605 → act"
+  ],
+  "agent_recommendation": null,
+  "model": "miri-offline-policy",
+  "trace_path": "trace.jsonl"
+}

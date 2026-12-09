@@ -1,0 +1,73 @@
+{
+  "run_id": "e6-2624-12100622",
+  "event": {
+    "event_id": "E6-2624",
+    "type": "subscription_renewal",
+    "occurred_at": "2026-12-10T06:22:00+09:00",
+    "source": "subscription:SUB-01",
+    "dedupe_key": "subscription:SUB-01:2026-12-12",
+    "payload": {
+      "sub_id": "SUB-01",
+      "days_left": 2,
+      "cancel_by": "2026-12-11"
+    }
+  },
+  "decided_at": "2026-12-10T06:41:15.335198+09:00",
+  "action": "act",
+  "reason_codes": [
+    "SUBSCRIPTION_DECISION_DUE"
+  ],
+  "severity": "low",
+  "evidence": [
+    {
+      "kind": "subscription",
+      "id": "SUB-01",
+      "summary": "WMS Cloud (물류 SaaS) 240,000원 yearly / 다음 결제 2026-12-12"
+    },
+    {
+      "kind": "subscription",
+      "id": "SUB-02",
+      "summary": "배송추적 API 크레딧 12,000원 monthly / 다음 결제 2026-12-15"
+    }
+  ],
+  "facts": [
+    "구독 SUB-01 WMS Cloud (물류 SaaS): 240,000원/yearly, 다음 결제 2026-12-12, 해지 기한 2026-12-11, 사용 최근 3개월 로그인 2회, 월 평균 40분",
+    "구독 SUB-02 배송추적 API 크레딧: 12,000원/monthly, 다음 결제 2026-12-15, 해지 기한 2026-12-14, 사용 월 호출 8만 건, 한도 근접"
+  ],
+  "tool_calls": [
+    {
+      "tool": "list_subscriptions",
+      "args": {},
+      "result_digest": "[{\"sub_id\": \"SUB-01\", \"name\": \"WMS Cloud (물류 SaaS)\", \"amount_krw\": 240000, \"cycle\": \"yearly\", \"next_charge_at\": \"2026-12-12T00:00:00+09:00\", \"cancel_by\": \"2026-12-11\", \"paid_with\": \"법인카드\", \"usage\": \"최근 3개월 로그인 2회, 월 평균 40분\", \"notes\": \"작년 도…",
+      "actor": "evidence-scout",
+      "ok": true
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "decision_memo",
+      "path": "artifacts/decision_memo.md",
+      "title": "WMS Cloud (물류 SaaS) 갱신 판단 메모"
+    }
+  ],
+  "approval": {
+    "required": false,
+    "decision": "not_required",
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "result": {
+    "executed": true,
+    "effect": "create_task",
+    "channel": "local",
+    "message_id": null,
+    "detail": "할 일/메모 생성"
+  },
+  "guard_notes": [
+    "해지 기한 2026-12-11 — 오늘 판단만 하면 된다"
+  ],
+  "agent_recommendation": "act",
+  "model": "miri-offline-policy",
+  "trace_path": "trace.jsonl"
+}

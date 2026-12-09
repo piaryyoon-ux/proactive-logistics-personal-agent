@@ -1,0 +1,8 @@
+langgraph>=1.0
+deepagents>=0.7
+langchain-core>=0.3
+pydantic>=2.7
+pyyaml>=6
+pytest>=8
+# LLM 모드로 실행할 때만 필요합니다
+# langchain-openai>=0.3

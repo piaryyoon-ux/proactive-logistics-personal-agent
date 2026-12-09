@@ -1,0 +1,2 @@
+[console_scripts]
+miri = miri.cli:main

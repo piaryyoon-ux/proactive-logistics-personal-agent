@@ -1,0 +1,79 @@
+{
+  "run_id": "e5-2615-12100618",
+  "event": {
+    "event_id": "E5-2615",
+    "type": "calendar_change",
+    "occurred_at": "2026-12-10T06:18:00+09:00",
+    "source": "calendar:EV-11",
+    "dedupe_key": "calendar:EV-11:2026-12-11T09:30",
+    "payload": {
+      "event_id": "EV-11",
+      "old_start": "2026-12-11T14:00:00+09:00",
+      "new_start": "2026-12-11T09:30:00+09:00",
+      "changed_by": "박준호(물류팀)",
+      "reason": "고객사 오후 일정이 막혀 오전으로 옮겨달라는 요청"
+    }
+  },
+  "decided_at": "2026-12-10T06:41:14.977621+09:00",
+  "action": "act",
+  "reason_codes": [
+    "SCHEDULE_CONFLICT"
+  ],
+  "severity": "medium",
+  "evidence": [
+    {
+      "kind": "calendar",
+      "id": "EV-11",
+      "summary": "리빙몰 창고 실사 14:00-16:00, 주간 세일즈 파이프라인 미팅 09:00-10:00"
+    }
+  ],
+  "facts": [
+    "일정 EV-11: 리빙몰 창고 실사 12-11T14:00~16:00 @ 부곡 Hub 3층 (참석 김도윤, 박준호(물류팀), 김서연(리빙몰))",
+    "일정 EV-12: 주간 세일즈 파이프라인 미팅 12-11T09:00~10:00 @ 부곡동 사무실 3회의실 (참석 김도윤, 영업팀)",
+    "충돌: 주간 세일즈 파이프라인 미팅(09:00)",
+    "대안 후보: 10:30, 13:00, 15:30, 17:00"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_calendar",
+      "args": {
+        "date": "2026-12-11"
+      },
+      "result_digest": "[{\"event_id\": \"EV-11\", \"title\": \"리빙몰 창고 실사\", \"start\": \"2026-12-11T14:00:00+09:00\", \"end\": \"2026-12-11T16:00:00+09:00\", \"location\": \"부곡 Hub 3층\", \"attendees\": [\"김도윤\", \"박준호(물류팀)\", \"김서연(리빙몰)\"], \"travel_from_home_min\": 55, \"owner\": \"물류팀\"}, {\"ev…",
+      "actor": "evidence-scout",
+      "ok": true
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "schedule_proposal",
+      "path": "artifacts/schedule_proposal.md",
+      "title": "12/11 일정 조정 대안 제안"
+    },
+    {
+      "kind": "schedule_proposal_revised",
+      "path": "artifacts/schedule_proposal_revised.md",
+      "title": "12/11 일정 조정 확정 제안 (15:30)"
+    }
+  ],
+  "approval": {
+    "required": true,
+    "decision": "rejected",
+    "by": "김도윤",
+    "at": "2026-12-10T06:41:14.948050+09:00",
+    "note": "오전엔 세일즈 미팅 후속 정리가 있어. 15:30으로 다시 제안해줘"
+  },
+  "result": {
+    "executed": false,
+    "effect": "propose_calendar_change",
+    "channel": null,
+    "message_id": null,
+    "detail": "사용자가 거절 → 수정안 준비, 발송 보류"
+  },
+  "guard_notes": [
+    "새 시각과 기존 일정이 겹친다"
+  ],
+  "agent_recommendation": "act",
+  "model": "miri-offline-policy",
+  "trace_path": "trace.jsonl"
+}

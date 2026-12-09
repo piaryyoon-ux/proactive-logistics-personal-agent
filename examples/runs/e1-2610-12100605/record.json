@@ -1,0 +1,145 @@
+{
+  "run_id": "e1-2610-12100605",
+  "event": {
+    "event_id": "E1-2610",
+    "type": "seller_mail",
+    "occurred_at": "2026-12-10T06:05:00+09:00",
+    "source": "mail:TH-1042",
+    "dedupe_key": "mail:TH-1042",
+    "payload": {
+      "thread_id": "TH-1042",
+      "account_id": "ACC-LIVING",
+      "tracking_nos": [
+        "TRK-8801",
+        "TRK-8802",
+        "TRK-8803"
+      ],
+      "deadline_hint": "2026-12-10T09:00:00+09:00"
+    }
+  },
+  "decided_at": "2026-12-10T06:41:14.081215+09:00",
+  "action": "act",
+  "reason_codes": [
+    "SLA_BREACH",
+    "VIP_SELLER"
+  ],
+  "severity": "high",
+  "evidence": [
+    {
+      "kind": "mail",
+      "id": "TH-1042",
+      "summary": "'12/8 도착 예정 주문 3건 문의' 메시지 2건, 마지막 발신 김서연"
+    },
+    {
+      "kind": "shipment",
+      "id": "TRK-8801",
+      "summary": "in_transit / 집하 지연 — 상차 대기 / ETA 2026-12-11"
+    },
+    {
+      "kind": "shipment",
+      "id": "TRK-8802",
+      "summary": "delivered / 배송 완료 (본인 수령) / ETA 2026-12-09"
+    },
+    {
+      "kind": "shipment",
+      "id": "TRK-8803",
+      "summary": "delivered / 배송 완료 (경비실 보관) / ETA 2026-12-09"
+    },
+    {
+      "kind": "contract",
+      "id": "ACC-LIVING",
+      "summary": "리빙몰 / VIP / SLA 24h / 지연 크레딧 3,000원"
+    }
+  ],
+  "facts": [
+    "스레드 TH-1042(리빙몰): 메시지 2건, 우리 회신 없음",
+    "운송장 TRK-8801(O-77120): in_transit, 최종 스캔 12-09T18:22 부곡HUB '집하 지연 — 상차 대기', 약속 2026-12-08",
+    "운송장 TRK-8802(O-77121): delivered, 최종 스캔 12-09T11:03 산본1권역 '배송 완료 (본인 수령)', 약속 2026-12-08",
+    "운송장 TRK-8803(O-77122): delivered, 최종 스캔 12-09T16:40 산본2권역 '배송 완료 (경비실 보관)', 약속 2026-12-08",
+    "3건 중 1건 미완료, 최대 지연 36.1시간",
+    "계약: SLA 24시간, 지연 보상 3,000원/건, 월 상한 200,000원 — 약속일 기준 24시간 초과 지연 1건당 3,000원 크레딧. 월 상한 200,000원. 별도 현금 보상 없음."
+  ],
+  "tool_calls": [
+    {
+      "tool": "read_mail_thread",
+      "args": {
+        "thread_id": "TH-1042"
+      },
+      "result_digest": "{\"thread_id\": \"TH-1042\", \"account_id\": \"ACC-LIVING\", \"subject\": \"12/8 도착 예정 주문 3건 문의\", \"messages\": [{\"id\": \"TH-1042-1\", \"from\": \"seoyeon.kim@livingmall.example\", \"from_name\": \"김서연\", \"role\": \"customer\", \"at\": \"2026-12-10T05:58:00+09:00\", \"b…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_shipment",
+      "args": {
+        "tracking_no": "TRK-8801"
+      },
+      "result_digest": "{\"tracking_no\": \"TRK-8801\", \"account_id\": \"ACC-LIVING\", \"order_id\": \"O-77120\", \"promised_date\": \"2026-12-08\", \"status\": \"in_transit\", \"exception_type\": \"hub_delay\", \"eta\": \"2026-12-11\", \"customer_queries\": 4, \"last_scan\": {\"at\": \"2026-12-0…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_shipment",
+      "args": {
+        "tracking_no": "TRK-8802"
+      },
+      "result_digest": "{\"tracking_no\": \"TRK-8802\", \"account_id\": \"ACC-LIVING\", \"order_id\": \"O-77121\", \"promised_date\": \"2026-12-08\", \"status\": \"delivered\", \"exception_type\": null, \"eta\": \"2026-12-09\", \"customer_queries\": 0, \"last_scan\": {\"at\": \"2026-12-09T11:03:…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_shipment",
+      "args": {
+        "tracking_no": "TRK-8803"
+      },
+      "result_digest": "{\"tracking_no\": \"TRK-8803\", \"account_id\": \"ACC-LIVING\", \"order_id\": \"O-77122\", \"promised_date\": \"2026-12-08\", \"status\": \"delivered\", \"exception_type\": null, \"eta\": \"2026-12-09\", \"customer_queries\": 0, \"last_scan\": {\"at\": \"2026-12-09T16:40:…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_contract",
+      "args": {
+        "account_id": "ACC-LIVING"
+      },
+      "result_digest": "{\"account_id\": \"ACC-LIVING\", \"name\": \"리빙몰\", \"tier\": \"VIP\", \"monthly_volume\": 12400, \"sla_hours\": 24, \"contact\": {\"name\": \"김서연\", \"email\": \"seoyeon.kim@livingmall.example\", \"role\": \"물류팀장\"}, \"compensation\": {\"delay_credit_krw_per_case\": 3000,…",
+      "actor": "evidence-scout",
+      "ok": true
+    },
+    {
+      "tool": "get_previous_actions",
+      "args": {
+        "account_id": "ACC-LIVING"
+      },
+      "result_digest": "[]",
+      "actor": "evidence-scout",
+      "ok": true
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "email_draft",
+      "path": "artifacts/email_draft.md",
+      "title": "리빙몰 지연 회신 초안"
+    }
+  ],
+  "approval": {
+    "required": true,
+    "decision": "approved",
+    "by": "김도윤",
+    "at": "2026-12-10T06:41:14.064962+09:00",
+    "note": "이대로 발송"
+  },
+  "result": {
+    "executed": true,
+    "effect": "send_email",
+    "channel": "email",
+    "message_id": "MSG-001",
+    "detail": "to=seoyeon.kim@livingmall.example"
+  },
+  "guard_notes": [
+    "회신 초안을 만들고 승인만 남았다"
+  ],
+  "agent_recommendation": "act",
+  "model": "miri-offline-policy",
+  "trace_path": "trace.jsonl"
+}

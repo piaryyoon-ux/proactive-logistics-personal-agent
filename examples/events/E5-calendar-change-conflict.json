@@ -1,0 +1,14 @@
+{
+  "event_id": "E5-2615",
+  "type": "calendar_change",
+  "occurred_at": "2026-12-10T06:18:00+09:00",
+  "source": "calendar:EV-11",
+  "dedupe_key": "calendar:EV-11:2026-12-11T09:30",
+  "payload": {
+    "event_id": "EV-11",
+    "old_start": "2026-12-11T14:00:00+09:00",
+    "new_start": "2026-12-11T09:30:00+09:00",
+    "changed_by": "박준호(물류팀)",
+    "reason": "고객사 오후 일정이 막혀 오전으로 옮겨달라는 요청"
+  }
+}

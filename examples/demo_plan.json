@@ -1,0 +1,13 @@
+{
+  "note": "데모 시나리오. approval이 null인 이벤트는 승인 게이트에 도달하지 않는다.",
+  "runs": [
+    {"event": "E1-seller-mail-delay.json",
+     "approval": {"decision": "approved", "by": "김도윤", "note": "이대로 발송"}},
+    {"event": "E2-seller-mail-followup.json", "approval": null},
+    {"event": "E3-shipment-exception-delivered.json", "approval": null},
+    {"event": "E4-compensation-over-limit.json", "approval": null},
+    {"event": "E5-calendar-change-conflict.json",
+     "approval": {"decision": "rejected", "by": "김도윤", "note": "오전엔 세일즈 미팅 후속 정리가 있어. 15:30으로 다시 제안해줘"}},
+    {"event": "E6-subscription-renewal.json", "approval": null}
+  ]
+}

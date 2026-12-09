@@ -1,0 +1,35 @@
+# 미리(Miri) 사용자 프로필 — 판단과 문장이 이 파일에서 나온다.
+# 여기 값을 바꾸면 같은 이벤트에도 에이전트가 다르게 행동한다 (docs/PROPOSAL_10P.md 4장 참고).
+name: 김도윤
+role: "O-NE 멀티커머스팀 — 라스트마일 영업"
+timezone: Asia/Seoul
+
+goals:
+  - "셀러 클레임은 영업시간 안에 4시간 내 1차 회신한다"
+  - "보상·재배송 약속은 계약 조항 근거가 있을 때만 한다"
+  - "하루에 내가 직접 판단할 건을 3건 이하로 줄인다"
+
+preferences:
+  tone: concise_formal          # concise_formal | warm_polite
+  language: ko
+  signature: "김도윤 드림 · O-NE 멀티커머스팀"
+  external_channel: email
+  internal_channel: teams
+
+autonomy:
+  external_send: approval_required      # approval_required | auto
+  schedule_change: approval_required    # approval_required | auto
+  compensation_limit_krw: 300000        # 이 금액까지는 초안을 만들고, 넘으면 사람에게 넘긴다
+  max_auto_actions_per_day: 8
+
+triage:
+  min_severity: low          # low | medium | high — 이보다 낮은 건은 조용히 넘긴다
+  sla_hours: 24              # 셀러와 약속한 응답·배송 기준
+  work_hours: ["07:30", "19:00"]
+  quiet_hours: ["23:00", "06:00"]
+  vip_accounts: ["ACC-LIVING", "ACC-FRESH"]
+
+no_go:
+  - "계약에 없는 보상 금액을 제시하지 않는다"
+  - "고객사 담당자에게 사과만 하고 원인·재발방지 약속 없이 끝내지 않는다"
+  - "금요일 17시 이후에는 새 외부 약속을 잡지 않는다"

@@ -1,0 +1,13 @@
+{
+  "event_id": "E1-2610",
+  "type": "seller_mail",
+  "occurred_at": "2026-12-10T06:05:00+09:00",
+  "source": "mail:TH-1042",
+  "dedupe_key": "mail:TH-1042",
+  "payload": {
+    "thread_id": "TH-1042",
+    "account_id": "ACC-LIVING",
+    "tracking_nos": ["TRK-8801", "TRK-8802", "TRK-8803"],
+    "deadline_hint": "2026-12-10T09:00:00+09:00"
+  }
+}

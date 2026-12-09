@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miri-proactive-agent"
+version = "0.1.0"
+description = "미리(Miri) — 묻기 전에 알아차리고 다음 단계까지 준비하는 물류 영업 퍼스널 에이전트 (LangChain Deep Agents)"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.0",
+  "deepagents>=0.7",
+  "langchain-core>=0.3",
+  "pydantic>=2.7",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+llm = ["langchain-openai>=0.3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+miri = "miri.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

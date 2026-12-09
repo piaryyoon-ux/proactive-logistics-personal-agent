@@ -1,0 +1,12 @@
+{
+  "event_id": "E6-2624",
+  "type": "subscription_renewal",
+  "occurred_at": "2026-12-10T06:22:00+09:00",
+  "source": "subscription:SUB-01",
+  "dedupe_key": "subscription:SUB-01:2026-12-12",
+  "payload": {
+    "sub_id": "SUB-01",
+    "days_left": 2,
+    "cancel_by": "2026-12-11"
+  }
+}
